@@ -1,0 +1,417 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brocele Cafe - Coffee & Eatery</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (para iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- SwiperJS (para carruseles) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body>
+
+    <!-- ==================== VIDEO MODAL ==================== -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h2>🎉 ¡Tu confirmación personalizada está lista!</h2>
+                <button class="video-modal-close" onclick="closeVideoModal()">&times;</button>
+            </div>
+            <div class="video-modal-body">
+                <video id="modalVideo" controls autoplay>
+                    <source src="" type="video/mp4">
+                    Tu navegador no soporta video HTML5.
+                </video>
+            </div>
+            <div class="video-modal-footer">
+                <p><strong>¡Gracias por tu reserva!</strong></p>
+                <p>Nos vemos pronto en Brocele Cafe ☕</p>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="header__logo">
+                <img src="/images/logo-coffee.png" alt="Brocele Cafe Logo" class="header__logo-img">
+                <div>
+                    <span>BROCELE CAFE</span>
+                    <small>COFFEE & EATERY</small>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#" class="nav__link">HOME</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">COFFEE</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">MENU</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">GALLERY</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">TEAM</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+                <button class="nav-toggle" aria-label="toggle navigation">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="hero">
+            <div class="container hero__container">
+                <div class="hero__content animate-on-scroll fade-in-up">
+                    <h1>Sabores<br>felices</h1>
+                    <p>Figma Ipsum Component Variant Main Layer. Figma Ipsum Component Variant Main Layer. Figma Ipsum Component.</p>
+                    <button class="btn">BUY NOW <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="hero__image-area animate-on-scroll fade-in">
+                    <div class="hero__image-wrapper">
+                        <img src="/images/hero-img.png" alt="Doodle Coffee Cup" class="hero__image">
+                    </div>
+                    <div class="hero__card">
+                        <h4>Holiday Gift Guide</h4>
+                        <p>Figma Ipsum Component Variant Main Layer.</p>
+                    </div>
+                </div>
+                <div class="hero__features animate-on-scroll fade-in-up">
+                    <div class="feature-item">
+                        <img src="/images/100-por-ciento.png" alt="100% Premium">
+                        <div>
+                            <h5>100% Premium</h5>
+                            <p>Skinny Latte Using 100% Premium Arabic Beans</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <img src="/images/free-sugar.png" alt="Sugar Free">
+                        <div>
+                            <h5>Sugar Free</h5>
+                            <p>Now Without Added Sugar</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <img src="/images/chilled.png" alt="Chilled Classics">
+                        <div>
+                            <h5>Chilled Classics</h5>
+                            <p>Compliments Redmud Cherry Coffee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRODUCT CAROUSEL ==================== -->
+        <section class="products-carousel section-padding animate-on-scroll fade-in">
+            <!-- Caja decorativa de fondo -->
+            <div class="products-background-box"></div>
+
+            <!-- Carousel transparente por encima -->
+            <div class="swiper products-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/coffee-cup.png" alt="Iced Cappuccino">
+                        </div>
+                        <h5>Iced Cappuccino</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/chococcino.png" alt="Raspberry Cappuccino">
+                        </div>
+                        <h5>Chococcino</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/frapuccino.png" alt="Caramel Macchiato">
+                        </div>
+                        <h5>Caramel Macchiato</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/coffee-cup.png" alt="Vanilla Latte">
+                        </div>
+                        <h5>Vanilla Latte</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/frapuccino.png" alt="Mocha Frappuccino">
+                        </div>
+                        <h5>Mocha Frappuccino</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/coffee-cup.png" alt="Espresso Americano">
+                        </div>
+                        <h5>Espresso Americano</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                    <div class="swiper-slide product-card">
+                        <div class="product-card__image-container">
+                            <div class="product-card__circle"></div>
+                            <img src="/images/frapuccino.png" alt="Caffe Latte">
+                        </div>
+                        <h5>Caffe Latte</h5>
+                        <a href="#">Add To Order +</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flechas fuera del carousel con overflow -->
+            <div class="carousel-navigation">
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PROCESS ==================== -->
+        <section class="process section-padding">
+            <div class="container">
+                <div class="process__grid">
+                    <div class="process__item animate-on-scroll fade-in-up">
+                        <div class="process__image-container process__image-container--tilted-left">
+                            <img src="/images/roasting.png" alt="Roasting Coffee Beans">
+                        </div>
+                        <h4>Roasting</h4>
+                        <p>Lorem ipsum dolor sit amet, his convenire similiqu.</p>
+                        <div class="process__connector process__connector--1"></div>
+                    </div>
+                    <div class="process__item animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="process__image-container process__image-container--tilted-right">
+                            <img src="/images/grinding.png" alt="Grinding Coffee">
+                        </div>
+                        <h4>Grinding</h4>
+                        <p>Lorem ipsum dolor sit amet, his convenire similiqu.</p>
+                        <div class="process__connector process__connector--2"></div>
+                    </div>
+                    <div class="process__item animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="process__image-container process__image-container--tilted-left">
+                            <img src="/images/brewing.png" alt="Brewing Coffee">
+                        </div>
+                        <h4>Brewing</h4>
+                        <p>Lorem ipsum dolor sit amet, his convenire similiqu.</p>
+                        <div class="process__connector process__connector--3"></div>
+                    </div>
+                    <div class="process__item animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="process__image-container process__image-container--tilted-right">
+                            <img src="/images/presentation.png" alt="Coffee Presentation">
+                        </div>
+                        <h4>Presentation</h4>
+                        <p>Lorem ipsum dolor sit amet, his convenire similiqu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WHAT WE OFFER ==================== -->
+        <section class="offer section-padding">
+            <div class="container text-center">
+                <h2 class="section-title animate-on-scroll fade-in">What We Offer</h2>
+                <p class="section-subtitle animate-on-scroll fade-in">Figma Ipsum Component Variant Main Layer. Rotate Style Prototype</p>
+                <div class="offer__grid">
+                    <div class="offer__item animate-on-scroll fade-in-up">
+                        <img src="/images/coffee-varietys.png" alt="Coffee Varieties" class="offer__icon">
+                        <h4>Coffee Variety's</h4>
+                        <p>Figma Ipsum Component Variant Main Layer.</p>
+                    </div>
+                    <div class="offer__item animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
+                        <img src="/images/beans.png" alt="Coffee Beans" class="offer__icon">
+                        <h4>Beans</h4>
+                        <p>Figma Ipsum Component Variant Main Layer.</p>
+                    </div>
+                    <div class="offer__item animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="/images/pastry.png" alt="Fresh Pastries" class="offer__icon">
+                        <h4>Pastry</h4>
+                        <p>Figma Ipsum Component Variant Main Layer.</p>
+                    </div>
+                    <div class="offer__item animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
+                        <img src="/images/take-away.png" alt="Take Away Coffee" class="offer__icon">
+                        <h4>Take Away</h4>
+                        <p>Figma Ipsum Component Variant Main Layer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RESERVATIONS ==================== -->
+        <section class="reservations section-padding">
+            <div class="container reservations__container">
+                <div class="reservations__item item-1 animate-on-scroll fade-in">
+                    <img src="/images/cup-coffee.webp" alt="Latte art">
+                    <div class="reservations__text-box">
+                        <h5>RESERVATIONS</h5>
+                        <p>+458-874-36-21</p>
+                        <p>+458-471-56-36</p>
+                    </div>
+                </div>
+                <div class="reservations__item item-2 animate-on-scroll fade-in">
+                    <img src="/images/coffee-shop.webp" alt="Coffee shop interior">
+                </div>
+                <div class="reservations__item item-3 animate-on-scroll fade-in">
+                    <img src="/images/bolleria-hojaldrada-con-azucar.webp" alt="Freshly baked bread">
+                    <div class="reservations__text-box">
+                        <h5>RESERVATIONS</h5>
+                        <p>+458-874-36-21</p>
+                        <p>+458-471-56-36</p>
+                    </div>
+                </div>
+                <div class="reservations__item item-4 animate-on-scroll fade-in">
+                    <img src="/images/brindis-coffee.webp" alt="Coffee beans">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS ==================== -->
+        <section class="testimonials section-padding">
+            <div class="container testimonials__container">
+                <h2 class="section-title animate-on-scroll fade-in">What Our Customer Are Saying</h2>
+                <div class="testimonials__grid animate-on-scroll fade-in-up">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" alt="David Gale" class="testimonial__photo">
+                        <h5>David Gale</h5>
+                        <p>"Figma Ipsum Component Variant Main Layer. Layout Selection Group Blur Arrow Flows Undo Figma Style."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" alt="Jessica Gale" class="testimonial__photo">
+                        <h5>Jessica Gale</h5>
+                        <p>"A wonderful place with a unique atmosphere. The specialty coffee is simply the best in town. I always come back."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80" alt="Maria Rodriguez" class="testimonial__photo">
+                        <h5>Maria Rodriguez</h5>
+                        <p>"The best coffee experience in the city. Amazing atmosphere and friendly staff."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e" alt="John Smith" class="testimonial__photo">
+                        <h5>John Smith</h5>
+                        <p>"Perfect place for work meetings. Great coffee and quiet environment."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MADE FRESHLY ==================== -->
+        <section class="made-freshly section-padding">
+            <div class="container text-center">
+                <h2 class="section-title animate-on-scroll fade-in">Made Freshly For You</h2>
+                <p class="section-subtitle animate-on-scroll fade-in">Figma Ipsum Component Variant Main Layer. Hand Editor Object Project</p>
+                <div class="made-freshly__grid">
+                    <div class="made-freshly__item animate-on-scroll fade-in-up">
+                        <img src="/images/croissants.webp" alt="Croissants">
+                        <h5>Breakfast</h5>
+                        <a href="#" class="btn-view-more">View More</a>
+                    </div>
+                    <div class="made-freshly__item animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
+                        <img src="/images/shrimp-sandwich-with-chip.webp" alt="Sandwich with shrimp">
+                        <h5>Lunch</h5>
+                        <a href="#" class="btn-view-more">View More</a>
+                    </div>
+                    <div class="made-freshly__item animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="/images/empanadas.webp" alt="Empanadas">
+                        <h5>Pastry</h5>
+                        <a href="#" class="btn-view-more">View More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOOKING FORM ==================== -->
+        <section class="booking section-padding">
+            <div class="container booking__container">
+                <div class="booking__image-wrapper animate-on-scroll fade-in">
+                    <img src="/images/map.png" alt="Moka Pot pouring coffee" class="booking__image">
+                </div>
+                <div class="booking__form-wrapper animate-on-scroll fade-in-up">
+                    <h2 class="section-title">Book Your Table</h2>
+                    <form id="booking-form" class="booking-form">
+                        <div class="form-group"><i class="fas fa-user"></i><input type="text" name="name" placeholder="Your Name" required></div>
+                        <div class="form-group"><i class="fas fa-envelope"></i><input type="email" name="email" placeholder="Email Address" required></div>
+                        <div class="form-group"><i class="fas fa-phone"></i><input type="tel" name="phone" placeholder="Phone Number" required></div>
+                        <div class="form-group"><i class="fas fa-calendar-alt"></i><input type="text" id="date-input" name="date" placeholder="MM/DD/YY" required></div>
+                        <div class="form-group"><i class="fas fa-clock"></i>
+                            <select name="time">
+                                <option>7:00 AM</option>
+                                <option>9:00 AM</option>
+                                <option>11:00 AM</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><i class="fas fa-users"></i>
+                            <select name="persons">
+                                <option>1 Person</option>
+                                <option>2 Persons</option>
+                                <option>3 Persons</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-group--full-width"><i class="fas fa-comment-dots"></i><textarea name="message" placeholder="Your Message"></textarea></div>
+                        <button type="submit" class="btn btn--full-width">Submit</button>
+                    </form>
+                    <div id="form-message"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__newsletter">
+                    <h4>News As Fresh As Our Coffee</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address">
+                        <button type="submit"><i class="fas fa-envelope"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer__main">
+                <div class="footer__col footer__col--about">
+                    <a href="#" class="footer__logo">
+                        <img src="/images/logo-coffee.png" alt="Brocele Cafe Logo">
+                        <span>BROCELE CAFE</span>
+                    </a>
+                    <div class="footer__socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col"><h5>Contact</h5><p>Phone: 0225566734</p><p>Email: lache@example.com</p><p>Address: NY, Linn Dr 238</p></div>
+                <div class="footer__col"><h5>Locations</h5><p>LA, Halatio Ave 16</p><p>New York, Linn Dr 238</p></div>
+                <div class="footer__col"><h5>Information</h5><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Reservations</a></li></ul></div>
+                <div class="footer__col"><h5>Opening hours</h5><p>Mon - Fri: 09-22</p><p>Saturday: 09-01</p><p>Sunday: 09-23</p></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SwiperJS (para carruseles) -->
+    <script is:inline src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        import '../scripts/main.js';
+        import '../scripts/booking.js';
+    </script>
+</body>
+</html>
