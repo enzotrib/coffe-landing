@@ -45,25 +45,25 @@ import '../styles/global.css';
 
     <header class="header">
         <div class="container header__container">
-            <a href="#" class="header__logo">
+            <a href="#home" class="header__logo">
                 <img src="/images/logo-coffee.png" alt="Brocele Cafe Logo" class="header__logo-img">
                 <div>
                     <span>BROCELE CAFE</span>
                     <small>COFFEE & EATERY</small>
                 </div>
             </a>
-            <nav class="nav">
+            <nav class="nav" aria-label="Main navigation">
                 <ul class="nav__list">
-                    <li class="nav__item"><a href="#" class="nav__link">HOME</a></li>
-                    <li class="nav__item"><a href="#" class="nav__link">COFFEE</a></li>
-                    <li class="nav__item"><a href="#" class="nav__link">MENU</a></li>
-                    <li class="nav__item"><a href="#" class="nav__link">GALLERY</a></li>
-                    <li class="nav__item"><a href="#" class="nav__link">TEAM</a></li>
+                    <li class="nav__item"><a href="#home" class="nav__link is-active">HOME</a></li>
+                    <li class="nav__item"><a href="#coffee" class="nav__link">COFFEE</a></li>
+                    <li class="nav__item"><a href="#menu" class="nav__link">MENU</a></li>
+                    <li class="nav__item"><a href="#gallery" class="nav__link">GALLERY</a></li>
+                    <li class="nav__item"><a href="#reservations" class="nav__link">RESERVATIONS</a></li>
                 </ul>
             </nav>
             <div class="header__actions">
-                <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
-                <button class="nav-toggle" aria-label="toggle navigation">
+                <a href="#coffee" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+                <button class="nav-toggle" aria-label="toggle navigation" aria-expanded="false">
                     <span class="hamburger"></span>
                 </button>
             </div>
@@ -72,12 +72,12 @@ import '../styles/global.css';
 
     <main>
         <!-- ==================== HERO ==================== -->
-        <section class="hero">
+        <section id="home" class="hero">
             <div class="container hero__container">
                 <div class="hero__content animate-on-scroll fade-in-up">
                     <h1>Sabores<br>felices</h1>
                     <p>Figma Ipsum Component Variant Main Layer. Figma Ipsum Component Variant Main Layer. Figma Ipsum Component.</p>
-                    <button class="btn">BUY NOW <i class="fas fa-arrow-right"></i></button>
+                    <a href="#coffee" class="btn">BUY NOW <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="hero__image-area animate-on-scroll fade-in">
                     <div class="hero__image-wrapper">
@@ -115,7 +115,7 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== PRODUCT CAROUSEL ==================== -->
-        <section class="products-carousel section-padding animate-on-scroll fade-in">
+        <section id="coffee" class="products-carousel section-padding animate-on-scroll fade-in">
             <!-- Caja decorativa de fondo -->
             <div class="products-background-box"></div>
 
@@ -128,7 +128,7 @@ import '../styles/global.css';
                             <img src="/images/coffee-cup.png" alt="Iced Cappuccino">
                         </div>
                         <h5>Iced Cappuccino</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -136,7 +136,7 @@ import '../styles/global.css';
                             <img src="/images/chococcino.png" alt="Raspberry Cappuccino">
                         </div>
                         <h5>Chococcino</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -144,7 +144,7 @@ import '../styles/global.css';
                             <img src="/images/frapuccino.png" alt="Caramel Macchiato">
                         </div>
                         <h5>Caramel Macchiato</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -152,7 +152,7 @@ import '../styles/global.css';
                             <img src="/images/coffee-cup.png" alt="Vanilla Latte">
                         </div>
                         <h5>Vanilla Latte</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -160,7 +160,7 @@ import '../styles/global.css';
                             <img src="/images/frapuccino.png" alt="Mocha Frappuccino">
                         </div>
                         <h5>Mocha Frappuccino</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -168,7 +168,7 @@ import '../styles/global.css';
                             <img src="/images/coffee-cup.png" alt="Espresso Americano">
                         </div>
                         <h5>Espresso Americano</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                     <div class="swiper-slide product-card">
                         <div class="product-card__image-container">
@@ -176,7 +176,7 @@ import '../styles/global.css';
                             <img src="/images/frapuccino.png" alt="Caffe Latte">
                         </div>
                         <h5>Caffe Latte</h5>
-                        <a href="#">Add To Order +</a>
+                        <a href="#reservations">Add To Order +</a>
                     </div>
                 </div>
             </div>
@@ -189,7 +189,7 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== PROCESS ==================== -->
-        <section class="process section-padding">
+        <section id="about" class="process section-padding">
             <div class="container">
                 <div class="process__grid">
                     <div class="process__item animate-on-scroll fade-in-up">
@@ -228,7 +228,7 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== WHAT WE OFFER ==================== -->
-        <section class="offer section-padding">
+        <section id="offer" class="offer section-padding">
             <div class="container text-center">
                 <h2 class="section-title animate-on-scroll fade-in">What We Offer</h2>
                 <p class="section-subtitle animate-on-scroll fade-in">Figma Ipsum Component Variant Main Layer. Rotate Style Prototype</p>
@@ -258,14 +258,14 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== RESERVATIONS ==================== -->
-        <section class="reservations section-padding">
+        <section id="gallery" class="reservations section-padding">
             <div class="container reservations__container">
                 <div class="reservations__item item-1 animate-on-scroll fade-in">
                     <img src="/images/cup-coffee.webp" alt="Latte art">
                     <div class="reservations__text-box">
-                        <h5>RESERVATIONS</h5>
-                        <p>+458-874-36-21</p>
-                        <p>+458-471-56-36</p>
+                        <h5><a href="#reservations">RESERVATIONS</a></h5>
+                        <p><a href="tel:+4588743621">+458-874-36-21</a></p>
+                        <p><a href="tel:+4584715636">+458-471-56-36</a></p>
                     </div>
                 </div>
                 <div class="reservations__item item-2 animate-on-scroll fade-in">
@@ -274,9 +274,9 @@ import '../styles/global.css';
                 <div class="reservations__item item-3 animate-on-scroll fade-in">
                     <img src="/images/bolleria-hojaldrada-con-azucar.webp" alt="Freshly baked bread">
                     <div class="reservations__text-box">
-                        <h5>RESERVATIONS</h5>
-                        <p>+458-874-36-21</p>
-                        <p>+458-471-56-36</p>
+                        <h5><a href="#reservations">RESERVATIONS</a></h5>
+                        <p><a href="tel:+4588743621">+458-874-36-21</a></p>
+                        <p><a href="tel:+4584715636">+458-471-56-36</a></p>
                     </div>
                 </div>
                 <div class="reservations__item item-4 animate-on-scroll fade-in">
@@ -286,7 +286,7 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== TESTIMONIALS ==================== -->
-        <section class="testimonials section-padding">
+        <section id="testimonials" class="testimonials section-padding">
             <div class="container testimonials__container">
                 <h2 class="section-title animate-on-scroll fade-in">What Our Customer Are Saying</h2>
                 <div class="testimonials__grid animate-on-scroll fade-in-up">
@@ -315,7 +315,7 @@ import '../styles/global.css';
         </section>
 
         <!-- ==================== MADE FRESHLY ==================== -->
-        <section class="made-freshly section-padding">
+        <section id="menu" class="made-freshly section-padding">
             <div class="container text-center">
                 <h2 class="section-title animate-on-scroll fade-in">Made Freshly For You</h2>
                 <p class="section-subtitle animate-on-scroll fade-in">Figma Ipsum Component Variant Main Layer. Hand Editor Object Project</p>
@@ -323,24 +323,24 @@ import '../styles/global.css';
                     <div class="made-freshly__item animate-on-scroll fade-in-up">
                         <img src="/images/croissants.webp" alt="Croissants">
                         <h5>Breakfast</h5>
-                        <a href="#" class="btn-view-more">View More</a>
+                        <a href="#reservations" class="btn-view-more">View More</a>
                     </div>
                     <div class="made-freshly__item animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
                         <img src="/images/shrimp-sandwich-with-chip.webp" alt="Sandwich with shrimp">
                         <h5>Lunch</h5>
-                        <a href="#" class="btn-view-more">View More</a>
+                        <a href="#reservations" class="btn-view-more">View More</a>
                     </div>
                     <div class="made-freshly__item animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
                         <img src="/images/empanadas.webp" alt="Empanadas">
                         <h5>Pastry</h5>
-                        <a href="#" class="btn-view-more">View More</a>
+                        <a href="#reservations" class="btn-view-more">View More</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================== BOOKING FORM ==================== -->
-        <section class="booking section-padding">
+        <section id="reservations" class="booking section-padding">
             <div class="container booking__container">
                 <div class="booking__image-wrapper animate-on-scroll fade-in">
                     <img src="/images/map.png" alt="Moka Pot pouring coffee" class="booking__image">
@@ -376,7 +376,7 @@ import '../styles/global.css';
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="footer">
+    <footer id="contact" class="footer">
         <div class="container">
             <div class="footer__top">
                 <div class="footer__newsletter">
@@ -389,19 +389,19 @@ import '../styles/global.css';
             </div>
             <div class="footer__main">
                 <div class="footer__col footer__col--about">
-                    <a href="#" class="footer__logo">
+                    <a href="#home" class="footer__logo">
                         <img src="/images/logo-coffee.png" alt="Brocele Cafe Logo">
                         <span>BROCELE CAFE</span>
                     </a>
                     <div class="footer__socials">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
-                <div class="footer__col"><h5>Contact</h5><p>Phone: 0225566734</p><p>Email: lache@example.com</p><p>Address: NY, Linn Dr 238</p></div>
+                <div class="footer__col"><h5>Contact</h5><p>Phone: <a href="tel:0225566734">0225566734</a></p><p>Email: <a href="mailto:lache@example.com">lache@example.com</a></p><p>Address: NY, Linn Dr 238</p></div>
                 <div class="footer__col"><h5>Locations</h5><p>LA, Halatio Ave 16</p><p>New York, Linn Dr 238</p></div>
-                <div class="footer__col"><h5>Information</h5><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Reservations</a></li></ul></div>
+                <div class="footer__col"><h5>Information</h5><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#reservations">Reservations</a></li></ul></div>
                 <div class="footer__col"><h5>Opening hours</h5><p>Mon - Fri: 09-22</p><p>Saturday: 09-01</p><p>Sunday: 09-23</p></div>
             </div>
         </div>

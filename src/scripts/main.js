@@ -106,16 +106,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // 3. Mobile Navigation
+    // 3. Mobile Navigation & Active Section Highlighting
     // --------------------------------------------------
+    const header = document.querySelector('.header');
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav');
+    const navLinks = Array.from(document.querySelectorAll('.nav__link[href^="#"]'));
 
-    if (navToggle) {
+    function closeMobileNav() {
+        if (!navMenu || !navToggle) return;
+        navMenu.classList.remove('is-active');
+        navToggle.classList.remove('is-active');
+        navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (navToggle && navMenu) {
         navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('is-active');
-            navToggle.classList.toggle('is-active');
+            const isActive = navMenu.classList.toggle('is-active');
+            navToggle.classList.toggle('is-active', isActive);
+            navToggle.setAttribute('aria-expanded', String(isActive));
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navMenu.classList.contains('is-active')) {
+                closeMobileNav();
+            }
         });
     }
+
+    const navTargets = navLinks
+        .map(link => {
+            const targetId = link.getAttribute('href').slice(1);
+            const section = targetId ? document.getElementById(targetId) : null;
+            return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
+    function updateActiveNavLink() {
+        if (!navTargets.length) return;
+        const headerOffset = (header ? header.offsetHeight : 115) + 20;
+        const scrollPos = window.scrollY + headerOffset;
+
+        const ordered = [...navTargets].sort((a, b) => a.section.offsetTop - b.section.offsetTop);
+        let current = ordered[0];
+
+        for (const item of ordered) {
+            if (item.section.offsetTop <= scrollPos) {
+                current = item;
+            }
+        }
+
+        navTargets.forEach(({ link }) => {
+            link.classList.toggle('is-active', link === current.link);
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+    window.addEventListener('hashchange', updateActiveNavLink);
+    updateActiveNavLink();
 
 });
