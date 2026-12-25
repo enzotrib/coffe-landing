@@ -7,7 +7,44 @@ import '../styles/global.css';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F9F1E7" id="theme-color-meta">
     <title>Brocele Cafe - Coffee & Eatery</title>
+
+    <!-- Inicialización temprana de tema (evita FOUC) -->
+    <script is:inline>
+        (function () {
+            const STORAGE_KEY = 'brocele-theme';
+            const THEME_COLORS = { light: '#F9F1E7', dark: '#140F0D' };
+            let theme = null;
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryTheme = params.get('theme');
+                if (queryTheme === 'dark' || queryTheme === 'light') {
+                    theme = queryTheme;
+                } else {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (stored === 'dark' || stored === 'light') {
+                        theme = stored;
+                    }
+                }
+            } catch (_) {
+                // Ignorar si localStorage no está disponible
+            }
+
+            if (!theme) {
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                theme = prefersDark ? 'dark' : 'light';
+            }
+
+            document.documentElement.dataset.theme = theme;
+            const meta = document.getElementById('theme-color-meta');
+            if (meta) {
+                meta.setAttribute('content', THEME_COLORS[theme]);
+            }
+        })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +99,17 @@ import '../styles/global.css';
                 </ul>
             </nav>
             <div class="header__actions">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Cambiar a modo oscuro"
+                    aria-pressed="false"
+                    title="Cambiar tema"
+                >
+                    <i class="fas fa-moon theme-toggle__icon" aria-hidden="true"></i>
+                    <span class="theme-toggle__label">Oscuro</span>
+                </button>
                 <a href="#coffee" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
                 <button class="nav-toggle" aria-label="toggle navigation" aria-expanded="false">
                     <span class="hamburger"></span>
@@ -369,7 +417,7 @@ import '../styles/global.css';
                         <div class="form-group form-group--full-width"><i class="fas fa-comment-dots"></i><textarea name="message" placeholder="Your Message"></textarea></div>
                         <button type="submit" class="btn btn--full-width">Submit</button>
                     </form>
-                    <div id="form-message"></div>
+                    <div id="form-message" aria-live="polite"></div>
                 </div>
             </div>
         </section>
@@ -382,8 +430,8 @@ import '../styles/global.css';
                 <div class="footer__newsletter">
                     <h4>News As Fresh As Our Coffee</h4>
                     <form class="newsletter-form">
-                        <input type="email" placeholder="Your Email Address">
-                        <button type="submit"><i class="fas fa-envelope"></i></button>
+                        <input type="email" placeholder="Your Email Address" aria-label="Email para newsletter">
+                        <button type="submit" aria-label="Suscribirse al newsletter"><i class="fas fa-envelope" aria-hidden="true"></i></button>
                     </form>
                 </div>
             </div>
