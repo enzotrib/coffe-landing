@@ -1,5 +1,86 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // 0. Theme Toggle (Light / Dark Mode)
+    // --------------------------------------------------
+    const THEME_STORAGE_KEY = 'brocele-theme';
+    const THEME_COLORS = { light: '#F9F1E7', dark: '#140F0D' };
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeColorMeta = document.getElementById('theme-color-meta');
+    const rootEl = document.documentElement;
+
+    function applyTheme(theme, persist = false) {
+        const nextTheme = theme === 'dark' ? 'dark' : 'light';
+        rootEl.dataset.theme = nextTheme;
+
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', THEME_COLORS[nextTheme]);
+        }
+
+        if (themeToggle) {
+            const isDark = nextTheme === 'dark';
+            const iconEl = themeToggle.querySelector('.theme-toggle__icon');
+            const labelEl = themeToggle.querySelector('.theme-toggle__label');
+
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute(
+                'aria-label',
+                isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+            );
+            themeToggle.setAttribute(
+                'title',
+                isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+            );
+
+            if (iconEl) {
+                iconEl.classList.toggle('fa-sun', isDark);
+                iconEl.classList.toggle('fa-moon', !isDark);
+            }
+
+            if (labelEl) {
+                labelEl.textContent = isDark ? 'Claro' : 'Oscuro';
+            }
+        }
+
+        if (persist) {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+            } catch (_) {
+                // Ignorar si localStorage está restringido
+            }
+        }
+    }
+
+    const initialTheme = rootEl.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(initialTheme, false);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = rootEl.dataset.theme === 'dark' ? 'dark' : 'light';
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+        });
+    }
+
+    if (window.matchMedia) {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleSystemThemeChange = (event) => {
+            let hasStoredPreference = false;
+            try {
+                hasStoredPreference = Boolean(localStorage.getItem(THEME_STORAGE_KEY));
+            } catch (_) {
+                hasStoredPreference = false;
+            }
+            if (!hasStoredPreference) {
+                applyTheme(event.matches ? 'dark' : 'light', false);
+            }
+        };
+
+        if (typeof mediaQuery.addEventListener === 'function') {
+            mediaQuery.addEventListener('change', handleSystemThemeChange);
+        } else if (typeof mediaQuery.addListener === 'function') {
+            mediaQuery.addListener(handleSystemThemeChange);
+        }
+    }
+
     // 1. Scroll Animations with Intersection Observer
     // --------------------------------------------------
     const animatedElements = document.querySelectorAll('.animate-on-scroll');

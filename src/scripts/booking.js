@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         formMessage.textContent = '¡Gracias por tu reserva! Nos vemos pronto en Brocele Cafe ☕';
-        formMessage.style.color = 'green';
+        formMessage.classList.add('form-message--success');
         form.reset();
         if (dateInput) {
             dateInput.type = 'text';
